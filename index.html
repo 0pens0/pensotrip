@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penso Family · West Coast 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810;
+    --bg2: #0f0f1a;
+    --bg3: #14141f;
+    --gold: #e8b86d;
+    --gold2: #f5d49a;
+    --gold3: #c8832a;
+    --blue: #3a8fd4;
+    --blue2: #1a5fa0;
+    --teal: #1d9e75;
+    --teal2: #0d6e50;
+    --coral: #d85a30;
+    --coral2: #a33a18;
+    --amber: #c87820;
+    --amber2: #8a5010;
+    --purple: #7f77dd;
+    --purple2: #4a44a0;
+    --text: #e8e6df;
+    --text2: #9a9890;
+    --text3: #5a5855;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 40px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(8,8,16,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+  }
+  .nav-links {
+    display: flex; gap: 28px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text2); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  section { position: relative; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 40px 80px;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(200,120,32,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 30%, rgba(58,143,212,0.10) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 80%, rgba(29,158,117,0.07) 0%, transparent 50%),
+      var(--bg);
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold3);
+    margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 9vw, 110px);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+  }
+  .hero-title .line1 { display: block; color: var(--text); }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--gold3), var(--gold), var(--gold2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 16px; color: var(--text2); letter-spacing: 0.04em;
+    margin-bottom: 48px;
+    opacity: 0; animation: fadeUp 0.9s 0.6s forwards;
+  }
+
+  .hero-travelers {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 56px;
+    opacity: 0; animation: fadeUp 0.9s 0.7s forwards;
+  }
+  .traveler {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .traveler-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 1.5px solid var(--gold3);
+    background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--gold);
+  }
+  .traveler-name { font-size: 11px; color: var(--text2); letter-spacing: 0.08em; }
+
+  /* countdown */
+  .countdown-wrap {
+    opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+    margin-bottom: 60px;
+  }
+  .countdown-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text3); margin-bottom: 12px;
+  }
+  .countdown {
+    display: flex; gap: 24px; justify-content: center;
+  }
+  .countdown-item {
+    display: flex; flex-direction: column; align-items: center;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    min-width: 70px;
+  }
+  .countdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .countdown-unit {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--text3); margin-top: 6px;
+  }
+
+  /* route pill */
+  .route-pill {
+    display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-size: 12px; letter-spacing: 0.08em;
+    color: var(--text2);
+    opacity: 0; animation: fadeUp 0.9s 1.1s forwards;
+  }
+  .route-stop { color: var(--gold); font-weight: 500; }
+  .route-arrow { color: var(--text3); font-size: 10px; }
+
+  /* scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0; animation: fadeIn 1s 2s forwards;
+  }
+  .scroll-hint span {
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--text3);
+  }
+  .scroll-arrow {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold3), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── SECTION SHARED ── */
+  .dest-section {
+    padding: 100px 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em; color: var(--text3);
+    margin-bottom: 8px;
+  }
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700; line-height: 1.05;
+    margin-bottom: 12px;
+  }
+  .section-dates {
+    font-size: 13px; color: var(--text2); letter-spacing: 0.06em;
+    margin-bottom: 32px;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .content-grid.wide { grid-template-columns: 1fr; max-width: 900px; }
+  .content-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+
+  @media (max-width: 768px) {
+    .content-grid, .content-grid.three { grid-template-columns: 1fr; }
+    nav .nav-links { display: none; }
+    .hero-title { font-size: 48px; }
+  }
+
+  /* ── CARDS ── */
+  .info-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .info-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+  .card-icon { font-size: 24px; margin-bottom: 12px; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600;
+    margin-bottom: 6px; color: var(--text);
+  }
+  .card-sub { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 14px; }
+
+  .detail-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    gap: 12px;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-label { color: var(--text3); letter-spacing: 0.06em; flex-shrink: 0; }
+  .detail-value { color: var(--text); text-align: right; font-weight: 500; }
+  .detail-value.mono { font-family: 'DM Mono', monospace; font-size: 11px; }
+  .detail-value.gold { color: var(--gold); }
+
+  /* ── BADGES ── */
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 500;
+    padding: 3px 9px; border-radius: 20px;
+    letter-spacing: 0.06em;
+    margin: 2px;
+  }
+  .badge-booked { background: rgba(29,158,117,0.15); color: #4dd4a4; border: 1px solid rgba(29,158,117,0.3); }
+  .badge-warn   { background: rgba(200,120,32,0.15); color: #f0a040; border: 1px solid rgba(200,120,32,0.3); }
+  .badge-free   { background: rgba(127,119,221,0.15); color: #a49df0; border: 1px solid rgba(127,119,221,0.3); }
+  .badge-info   { background: rgba(58,143,212,0.15); color: #70b8f0; border: 1px solid rgba(58,143,212,0.3); }
+
+  /* ── ATTRACTION LINKS ── */
+  .attraction-list { display: flex; flex-direction: column; gap: 10px; }
+  .attraction-item {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+    gap: 10px;
+  }
+  .attraction-item:hover { border-color: var(--border2); background: var(--bg2); }
+  .attraction-left { display: flex; align-items: center; gap: 12px; }
+  .attraction-emoji { font-size: 18px; }
+  .attraction-info {}
+  .attraction-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+  .attraction-detail { font-size: 11px; color: var(--text2); }
+  .attraction-arrow { color: var(--text3); font-size: 14px; flex-shrink: 0; }
+
+  /* ── MAP SECTION ── */
+  #map-section {
+    padding: 80px 40px;
+    border-top: 1px solid var(--border);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(58,143,212,0.06) 0%, transparent 60%),
+      var(--bg);
+  }
+  .map-header { text-align: center; max-width: 700px; margin: 0 auto 40px; }
+  .map-stats {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .map-stat {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 20px; text-align: center;
+    min-width: 110px;
+  }
+  .map-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .map-stat-label { font-size: 10px; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+  .map-container {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border2);
+    height: 500px;
+    position: relative;
+  }
+  .map-container iframe { width: 100%; height: 100%; border: none; }
+
+  /* ── FLIGHTS SECTION ── */
+  #flights { background: var(--bg); }
+  .flight-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .flight-route {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .flight-airport {
+    text-align: center;
+  }
+  .flight-code {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .flight-city { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .flight-line {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .flight-duration { font-size: 11px; color: var(--text2); }
+  .flight-bar {
+    width: 100%; height: 1px; background: var(--border2);
+    position: relative;
+  }
+  .flight-bar::after {
+    content: '✈';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg2);
+    padding: 0 8px;
+    font-size: 14px;
+    color: var(--gold3);
+  }
+  .flight-times {
+    display: flex; justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px; color: var(--text);
+  }
+
+  /* ── SECTION COLORS ── */
+  #san-jose {
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(58,143,212,0.08) 0%, transparent 50%),
+      var(--bg);
+  }
+  #san-jose .section-eyebrow { color: var(--blue); }
+  #san-jose .section-title { color: var(--text); }
+  #san-jose .accent { color: var(--blue); }
+
+  #monterey {
+    background:
+      radial-gradient(ellipse at 20% 30%, rgba(29,158,117,0.1) 0%, transparent 55%),
+      var(--bg);
+  }
+  #monterey .section-eyebrow { color: var(--teal); }
+  #monterey .accent { color: var(--teal); }
+
+  #los-angeles {
+    background:
+      radial-gradient(ellipse at 75% 25%, rgba(216,90,48,0.09) 0%, transparent 55%),
+      var(--bg);
+  }
+  #los-angeles .section-eyebrow { color: var(--coral); }
+  #los-angeles .accent { color: var(--coral); }
+
+  #las-vegas {
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(200,120,32,0.12) 0%, transparent 55%),
+      var(--bg);
+  }
+  #las-vegas .section-eyebrow { color: var(--amber); }
+  #las-vegas .accent { color: var(--amber); }
+
+  #san-francisco {
+    background:
+      radial-gradient(ellipse at 60% 30%, rgba(127,119,221,0.1) 0%, transparent 55%),
+      var(--bg);
+  }
+  #san-francisco .section-eyebrow { color: var(--purple); }
+  #san-francisco .accent { color: var(--purple); }
+
+  /* ── DAY TIMELINE ── */
+  .day-timeline { display: flex; flex-direction: column; gap: 0; }
+  .day-item {
+    display: flex; gap: 16px; padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-item:last-child { border-bottom: none; }
+  .day-date-col {
+    min-width: 80px; flex-shrink: 0;
+  }
+  .day-dow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text3);
+  }
+  .day-dom {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .day-month { font-size: 10px; color: var(--text3); }
+  .day-content { flex: 1; }
+  .day-title-row { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .day-desc { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .day-badges { margin-top: 6px; }
+
+  /* ── HOTEL CARD ── */
+  .hotel-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 20px; margin-bottom: 24px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .hotel-icon { font-size: 28px; flex-shrink: 0; }
+  .hotel-info {}
+  .hotel-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 4px;
+  }
+  .hotel-address { font-size: 12px; color: var(--text2); margin-bottom: 10px; }
+
+  /* ── SECTION DIVIDER ── */
+  .divider {
+    width: 60px; height: 1px;
+    background: linear-gradient(to right, var(--gold3), transparent);
+    margin-bottom: 24px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 60px 40px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(232,184,109,0.06) 0%, transparent 60%),
+      var(--bg);
+  }
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700; color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .footer-sub { font-size: 14px; color: var(--text2); margin-bottom: 32px; }
+  .footer-names {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--text2);
+  }
+  .footer-names span { color: var(--gold3); }
+  .footer-copy {
+    margin-top: 40px; font-size: 11px; color: var(--text3);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+    50%       { opacity: 1;   transform: scaleY(1); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* stagger children */
+  .stagger > * {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay: 0s; }
+  .stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay: 0.1s; }
+  .stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay: 0.2s; }
+  .stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay: 0.3s; }
+  .stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay: 0.4s; }
+  .stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay: 0.5s; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  /* ── AUTH GATE ── */
+  #auth-gate {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    animation: fadeIn 0.4s ease;
+  }
+  #auth-gate.hidden { display: none; }
+
+  .auth-card {
+    width: 100%; max-width: 400px;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 48px 40px 40px;
+    text-align: center;
+  }
+  .auth-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; letter-spacing: 0.2em;
+    color: var(--gold3); margin-bottom: 32px;
+    text-transform: uppercase;
+  }
+  .auth-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--text); margin-bottom: 8px; line-height: 1.2;
+  }
+  .auth-sub {
+    font-size: 13px; color: var(--text2);
+    margin-bottom: 32px; line-height: 1.6;
+  }
+  .auth-input-wrap { position: relative; margin-bottom: 14px; }
+  .auth-input {
+    width: 100%; padding: 14px 48px 14px 18px;
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: 10px; color: var(--text);
+    font-family: 'DM Sans', sans-serif; font-size: 15px;
+    outline: none; transition: border-color 0.2s;
+    -webkit-text-security: disc;
+    letter-spacing: 0.15em;
+  }
+  .auth-input:focus { border-color: var(--gold3); }
+  .auth-input.error { border-color: #d85a30; animation: shake 0.4s ease; }
+  .auth-toggle {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; cursor: pointer;
+    color: var(--text3); font-size: 16px; padding: 4px;
+    transition: color 0.2s;
+  }
+  .auth-toggle:hover { color: var(--text2); }
+  .auth-btn {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, var(--gold3), var(--gold));
+    border: none; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 500;
+    color: #1a0e00; cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .auth-btn:hover { opacity: 0.9; }
+  .auth-btn:active { transform: scale(0.98); }
+  .auth-error {
+    font-size: 12px; color: #d85a30;
+    margin-top: 10px; height: 16px;
+    transition: opacity 0.2s;
+  }
+  .auth-footer {
+    margin-top: 32px; font-size: 11px;
+    color: var(--text3); letter-spacing: 0.08em;
+  }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-8px)}
+    40%{transform:translateX(8px)}
+    60%{transform:translateX(-5px)}
+    80%{transform:translateX(5px)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ── AUTH GATE ── -->
+<div id="auth-gate">
+  <div class="auth-card">
+    <div class="auth-logo">Penso Family &middot; Private</div>
+    <h1 class="auth-title">Family Trip<br><span style="color:var(--gold)">West Coast 2026</span></h1>
+    <p class="auth-sub">This page is private. Enter the family password to view the full trip plan.</p>
+    <div class="auth-input-wrap">
+      <input
+        class="auth-input"
+        id="auth-input"
+        type="password"
+        placeholder="Enter password"
+        autocomplete="current-password"
+        onkeydown="if(event.key==='Enter')checkAuth()"
+      />
+      <button class="auth-toggle" id="auth-toggle" onclick="toggleVis()" title="Show/hide">👁</button>
+    </div>
+    <button class="auth-btn" onclick="checkAuth()">View Trip Plan &rarr;</button>
+    <div class="auth-error" id="auth-error"></div>
+    <div class="auth-footer">March 30 &ndash; April 10, 2026</div>
+  </div>
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">PENSO · WC26</div>
+  <ul class="nav-links">
+    <li><a href="#map-section">Route</a></li>
+    <li><a href="#flights">Flights</a></li>
+    <li><a href="#san-jose">San Jose</a></li>
+    <li><a href="#monterey">Monterey</a></li>
+    <li><a href="#los-angeles">LA</a></li>
+    <li><a href="#las-vegas">Vegas</a></li>
+    <li><a href="#san-francisco">San Francisco</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-eyebrow">The Adventure Begins · March 30, 2026</div>
+
+  <h1 class="hero-title">
+    <span class="line1">Penso Family</span>
+    <span class="line2">West Coast</span>
+  </h1>
+
+  <p class="hero-sub">London → California → Nevada → Home &nbsp;·&nbsp; 12 Days · 5 Adventurers</p>
+
+  <div class="hero-travelers">
+    <div class="traveler">
+      <div class="traveler-avatar">O</div>
+      <span class="traveler-name">Oren</span>
+    </div>
+    <div class="traveler">
+      <div class="traveler-avatar">M</div>
+      <span class="traveler-name">Milena</span>
+    </div>
+    <div class="traveler">
+      <div class="traveler-avatar">D</div>
+      <span class="traveler-name">Dean · 13</span>
+    </div>
+    <div class="traveler">
+      <div class="traveler-avatar">M</div>
+      <span class="traveler-name">Mia · 10</span>
+    </div>
+    <div class="traveler">
+      <div class="traveler-avatar">B</div>
+      <span class="traveler-name">Ben · 3</span>
+    </div>
+  </div>
+
+  <div class="countdown-wrap">
+    <div class="countdown-label">Departing in</div>
+    <div class="countdown" id="countdown">
+      <div class="countdown-item"><div class="countdown-num" id="cd-days">--</div><div class="countdown-unit">Days</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-hours">--</div><div class="countdown-unit">Hours</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-mins">--</div><div class="countdown-unit">Mins</div></div>
+      <div class="countdown-item"><div class="countdown-num" id="cd-secs">--</div><div class="countdown-unit">Secs</div></div>
+    </div>
+  </div>
+
+  <div class="route-pill">
+    <span class="route-stop">LHR</span>
+    <span class="route-arrow">→</span>
+    <span class="route-stop">SFO</span>
+    <span class="route-arrow">→</span>
+    <span class="route-stop">San Jose</span>
+    <span class="route-arrow">→</span>
+    <span class="route-stop">Monterey</span>
+    <span class="route-arrow">→</span>
+    <span class="route-stop">Big Sur</span>
+    <span class="route-arrow">→</span>
+    <span class="route-stop">Hollywood</span>
+    <span class="route-arrow">→</span>
+    <span class="route-stop">Las Vegas</span>
+    <span class="route-arrow">→</span>
+    <span class="route-stop">SFO</span>
+    <span class="route-arrow">→</span>
+    <span class="route-stop">LHR</span>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ── MAP ── -->
+<section id="map-section">
+  <div class="section-inner">
+    <div class="map-header reveal">
+      <div class="section-eyebrow" style="color:var(--blue);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:12px;">The Route</div>
+      <h2 class="section-title" style="font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:700;margin-bottom:8px;">~1,400 Miles of Road</h2>
+      <p style="font-size:14px;color:var(--text2);line-height:1.7;">From the fog of San Francisco Bay to the neon desert of Las Vegas — following California's legendary coastal highway through Big Sur and into the heart of Hollywood.</p>
+    </div>
+
+    <div class="map-stats stagger">
+      <div class="map-stat"><div class="map-stat-num">12</div><div class="map-stat-label">Days</div></div>
+      <div class="map-stat"><div class="map-stat-num">4</div><div class="map-stat-label">Cities</div></div>
+      <div class="map-stat"><div class="map-stat-num">~1,400</div><div class="map-stat-label">Road Miles</div></div>
+      <div class="map-stat"><div class="map-stat-num">5</div><div class="map-stat-label">Travellers</div></div>
+      <div class="map-stat"><div class="map-stat-num">11</div><div class="map-stat-label">Attractions</div></div>
+    </div>
+
+    <div class="map-container reveal" style="height:500px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.12);position:relative;">
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:var(--bg2);">
+        <div style="font-size:48px;">🗺️</div>
+        <div style="text-align:center;">
+          <p style="font-family:Playfair Display,serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:8px;">Full Driving Route</p>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:24px;">SFO → San Jose → Monterey → Big Sur → Hollywood → Las Vegas → SFO</p>
+          <a href="https://www.google.com/maps/dir/San+Francisco+International+Airport,CA/San+Jose,CA/Monterey+Bay+Aquarium,Monterey,CA/Big+Sur,CA/Los+Angeles,CA/Las+Vegas,NV/Pier+39,San+Francisco,CA" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:12px 24px;background:linear-gradient(135deg,#c8832a,#e8b86d);border-radius:10px;color:#1a0e00;text-decoration:none;font-weight:500;font-size:14px;transition:opacity 0.2s;">Open Route in Google Maps ↗</a>
+        </div>
+        <p style="font-size:11px;color:var(--text3);letter-spacing:0.1em;">~1,400 miles · 4 cities · 12 days</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FLIGHTS ── -->
+<section id="flights" class="dest-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow" style="color:var(--gold);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:12px;">Getting There</div>
+      <h2 class="section-title" style="font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:700;margin-bottom:8px;">Flights & Car</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="content-grid stagger">
+      <!-- Outbound -->
+      <div class="flight-card reveal">
+        <div class="section-eyebrow" style="color:var(--gold3);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;margin-bottom:8px;">OUTBOUND · 30 MAR 2026</div>
+        <div class="flight-route">
+          <div class="flight-airport">
+            <div class="flight-code">LHR</div>
+            <div class="flight-city">London</div>
+          </div>
+          <div class="flight-line">
+            <div class="flight-duration">11h 5m · Nonstop</div>
+            <div class="flight-bar"></div>
+            <div class="flight-duration">UA939 · Boeing 777</div>
+          </div>
+          <div class="flight-airport">
+            <div class="flight-code">SFO</div>
+            <div class="flight-city">San Francisco</div>
+          </div>
+        </div>
+        <div class="flight-times"><span>16:15</span><span>19:20</span></div>
+        <div>
+          <div class="detail-row"><span class="detail-label">Confirmation</span><span class="detail-value mono gold">DPVRRQ</span></div>
+          <div class="detail-row"><span class="detail-label">Seats</span><span class="detail-value">30D/E/F + 34D/E/F</span></div>
+          <div class="detail-row"><span class="detail-label">Cabin</span><span class="detail-value">Economy Plus</span></div>
+          <div class="detail-row"><span class="detail-label">Baggage</span><span class="detail-value">2 bags included · 32kg each</span></div>
+        </div>
+      </div>
+
+      <!-- Return -->
+      <div class="flight-card reveal">
+        <div class="section-eyebrow" style="color:var(--gold3);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;margin-bottom:8px;">RETURN · 10 APR 2026</div>
+        <div class="flight-route">
+          <div class="flight-airport">
+            <div class="flight-code">SFO</div>
+            <div class="flight-city">San Francisco</div>
+          </div>
+          <div class="flight-line">
+            <div class="flight-duration">10h 40m · Nonstop</div>
+            <div class="flight-bar"></div>
+            <div class="flight-duration">UA930 · Boeing 777</div>
+          </div>
+          <div class="flight-airport">
+            <div class="flight-code">LHR</div>
+            <div class="flight-city">London</div>
+          </div>
+        </div>
+        <div class="flight-times"><span>19:30</span><span>+1 · 14:10</span></div>
+        <div>
+          <div class="detail-row"><span class="detail-label">Confirmation</span><span class="detail-value mono gold">DPVRRQ</span></div>
+          <div class="detail-row"><span class="detail-label">Seats</span><span class="detail-value">32F/G + 35E/F/G</span></div>
+          <div class="detail-row"><span class="detail-label">Cabin</span><span class="detail-value">Economy Plus</span></div>
+          <div class="detail-row"><span class="detail-label">Depart</span><span class="detail-value">SFO 7:30 PM</span></div>
+        </div>
+      </div>
+
+      <!-- Internal flight -->
+      <div class="flight-card reveal">
+        <div class="section-eyebrow" style="color:var(--gold3);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.15em;margin-bottom:8px;">INTERNAL · 9 APR 2026</div>
+        <div class="flight-route">
+          <div class="flight-airport">
+            <div class="flight-code">LAS</div>
+            <div class="flight-city">Las Vegas</div>
+          </div>
+          <div class="flight-line">
+            <div class="flight-duration">1h 35m · Nonstop</div>
+            <div class="flight-bar"></div>
+            <div class="flight-duration">WN1400 · Southwest</div>
+          </div>
+          <div class="flight-airport">
+            <div class="flight-code">SJC</div>
+            <div class="flight-city">San Jose</div>
+          </div>
+        </div>
+        <div class="flight-times"><span>18:25</span><span>20:00</span></div>
+        <div>
+          <div class="detail-row"><span class="detail-label">Confirmation</span><span class="detail-value mono gold">AA2Q5K</span></div>
+          <div class="detail-row"><span class="detail-label">Seats</span><span class="detail-value">Row 2A–2E · Extra Legroom</span></div>
+          <div class="detail-row"><span class="detail-label">Note</span><span class="detail-value">Drop Avis at LAS by 18:00</span></div>
+        </div>
+      </div>
+
+      <!-- Car rental -->
+      <div class="info-card reveal">
+        <div class="card-icon">🚙</div>
+        <div class="card-title">Avis · GMC Yukon Denali</div>
+        <div class="card-sub">Your road trip chariot — 7 passengers, air con, automatic. Pickup SFO, drop Las Vegas airport.</div>
+        <div class="detail-row"><span class="detail-label">Confirmation</span><span class="detail-value mono gold">09108793GB1</span></div>
+        <div class="detail-row"><span class="detail-label">Pickup</span><span class="detail-value">SFO · Mar 30 · 19:30</span></div>
+        <div class="detail-row"><span class="detail-label">Drop-off</span><span class="detail-value">LAS · Apr 9 · 18:00</span></div>
+        <div class="detail-row"><span class="detail-label">SFO Tel</span><span class="detail-value">650-877-6780</span></div>
+        <div class="detail-row"><span class="detail-label">LAS Tel</span><span class="detail-value">702-531-1500</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SAN JOSE ── -->
+<section id="san-jose" class="dest-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">01 · San Jose</div>
+      <h2 class="section-title">Silicon Valley</h2>
+      <p class="section-dates">March 30 – April 2 · 3 Nights · Family & Shopping</p>
+      <div class="divider" style="background:linear-gradient(to right,var(--blue),transparent);"></div>
+    </div>
+
+    <!-- Hotel -->
+    <div class="hotel-card reveal">
+      <div class="hotel-icon">🏨</div>
+      <div class="hotel-info">
+        <div class="hotel-name">TownePlace Suites by Marriott</div>
+        <div class="hotel-address">495 W San Carlos Street, San Jose, CA 95110</div>
+        <div class="detail-row"><span class="detail-label">Confirmation</span><span class="detail-value mono gold">87625248</span></div>
+        <div class="detail-row"><span class="detail-label">Dates</span><span class="detail-value">Mon Mar 30 (3PM) → Thu Apr 2 (12PM)</span></div>
+        <div class="detail-row"><span class="detail-label">Room</span><span class="detail-value">2 Bedroom Suite · 2 King + Sofa bed</span></div>
+        <div class="detail-row"><span class="detail-label">Tel</span><span class="detail-value">+1 408-993-8661</span></div>
+      </div>
+    </div>
+
+    <div class="content-grid stagger">
+      <div>
+        <div class="day-timeline">
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Mon</div><div class="day-dom">30</div><div class="day-month">Mar</div></div>
+            <div class="day-content">
+              <div class="day-title-row">✈️ Arrive SFO · Drive to San Jose</div>
+              <div class="day-desc">Land 7:20 PM · Pick up Avis GMC Yukon · ~50 min drive on 101 S · Check in hotel</div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Tue</div><div class="day-dom">31</div><div class="day-month">Mar</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🛍️ Shopping Day</div>
+              <div class="day-desc">Great Mall Milpitas · Santana Row · Valley Fair Mall</div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Wed</div><div class="day-dom">1</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🏛️ Exploring + Family Time</div>
+              <div class="day-desc">Winchester Mystery House · Happy Hollow Park · Family dinner</div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Thu</div><div class="day-dom">2</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🐟 Drive to Monterey</div>
+              <div class="day-desc">Check out by noon · Head south on Hwy 1 · Monterey Bay Aquarium awaits!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attraction-list">
+        <a class="attraction-item" href="https://www.simon.com/mall/great-mall" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🛍️</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Great Mall · Milpitas</div>
+              <div class="attraction-detail">Outlet shopping · Nike, Gap, Levi's, Dave & Busters</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://winchestermysteryhouse.com" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🏚️</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Winchester Mystery House</div>
+              <div class="attraction-detail">4.5★ · Quirky Victorian mansion tour · Book in advance</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://www.happyhollow.org" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🎡</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Happy Hollow Park & Zoo</div>
+              <div class="attraction-detail">Perfect for Ben · Rides, animals, puppet theatre</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://www.valleyfair.com" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🏬</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Santana Row + Valley Fair</div>
+              <div class="attraction-detail">Upscale shopping & dining · Walking distance between the two</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MONTEREY ── -->
+<section id="monterey" class="dest-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">02 · Monterey</div>
+      <h2 class="section-title">Pacific Coast</h2>
+      <p class="section-dates">April 2 – 3 · 1 Night · Ocean & Big Sur</p>
+      <div class="divider" style="background:linear-gradient(to right,var(--teal),transparent);"></div>
+    </div>
+
+    <div class="hotel-card reveal">
+      <div class="hotel-icon">🏨</div>
+      <div class="hotel-info">
+        <div class="hotel-name">Residence Inn by Marriott Sand City</div>
+        <div class="hotel-address">800 Morgans Way, Sand City, CA 93955</div>
+        <div class="detail-row"><span class="detail-label">Confirmation</span><span class="detail-value mono gold">87638294</span></div>
+        <div class="detail-row"><span class="detail-label">Dates</span><span class="detail-value">Thu Apr 2 (4PM) → Fri Apr 3 (11AM)</span></div>
+        <div class="detail-row"><span class="detail-label">Room</span><span class="detail-value">1BR Suite · 2 Queen + Sofa bed</span></div>
+        <div class="detail-row"><span class="detail-label">Tel</span><span class="detail-value">+1 831-855-4101</span></div>
+      </div>
+    </div>
+
+    <div class="content-grid stagger">
+      <div>
+        <div class="day-timeline">
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Thu</div><div class="day-dom">2</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🐟 Monterey Bay Aquarium</div>
+              <div class="day-desc">Arrive from SJ · Tickets booked ✅ · 2 adults, 2 youth, 1 under-4 · Uber from hotel (5 min) · Check in from 4 PM</div>
+              <div class="day-badges"><span class="badge badge-booked">✓ Booked · $230 · Order 16397001</span></div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Fri</div><div class="day-dom">3</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🌊 17-Mile Drive → Big Sur → Burbank</div>
+              <div class="day-desc">Check out 11AM · 17-Mile Drive (Pebble Beach, $12 entry) · Bixby Creek Bridge photo stop · Drive to Burbank ~4.5hrs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attraction-list">
+        <a class="attraction-item" href="https://www.montereybayaquarium.org" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🐙</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Monterey Bay Aquarium</div>
+              <div class="attraction-detail">4.6★ · 886 Cannery Row · 10AM–5PM · Pre-booked ✅</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://www.pebblebeach.com/17-mile-drive/" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🏌️</div>
+            <div class="attraction-info">
+              <div class="attraction-name">17-Mile Drive · Pebble Beach</div>
+              <div class="attraction-detail">Iconic coastal drive · Lone Cypress · $12/car · Allow 2 hours</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://www.parks.ca.gov/?page_id=582" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🌉</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Bixby Creek Bridge · Big Sur</div>
+              <div class="attraction-detail">Most photographed bridge in California · Pull over on north side</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://www.carmelcalifornia.com" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🏘️</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Carmel-by-the-Sea</div>
+              <div class="attraction-detail">Fairytale village · Ocean Ave shops · White sand beach</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LOS ANGELES ── -->
+<section id="los-angeles" class="dest-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">03 · Los Angeles</div>
+      <h2 class="section-title">Hollywood</h2>
+      <p class="section-dates">April 3 – 6 · 3 Nights · Lights, Camera, Action</p>
+      <div class="divider" style="background:linear-gradient(to right,var(--coral),transparent);"></div>
+    </div>
+
+    <div class="hotel-card reveal">
+      <div class="hotel-icon">🎬</div>
+      <div class="hotel-info">
+        <div class="hotel-name">Loews Hollywood Hotel</div>
+        <div class="hotel-address">1755 North Highland Avenue, Hollywood, CA 90028 · Tel: +1 323-856-1200</div>
+        <div class="detail-row"><span class="detail-label">Confirmation</span><span class="detail-value mono gold">6115.646.557</span></div>
+        <div class="detail-row"><span class="detail-label">Dates</span><span class="detail-value">Fri Apr 3 (4PM) → Mon Apr 6 (11AM)</span></div>
+        <div class="detail-row"><span class="detail-label">Room 1</span><span class="detail-value">Hollywood Sign King · Oren + Dean</span></div>
+        <div class="detail-row"><span class="detail-label">Room 2</span><span class="detail-value">Hollywood Sign 2 Queens · Milena + Mia + Ben</span></div>
+        <div class="detail-row"><span class="detail-label">Total</span><span class="detail-value gold">$1,706.14 · Booking.com Genius rate</span></div>
+        <div class="detail-row"><span class="detail-label">Parking</span><span class="detail-value">On-site $25/day (leave car here — Uber everywhere)</span></div>
+      </div>
+    </div>
+
+    <!-- Resort fee perks -->
+    <div class="info-card reveal" style="margin-bottom:24px;">
+      <div class="card-icon">🎁</div>
+      <div class="card-title">Included with your Resort Fee</div>
+      <div class="card-sub">Your $213 resort fee is packed with value — redeem these at the hotel:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <span class="badge badge-free">🎟 TCL Chinese Theatre ticket × 2</span>
+        <span class="badge badge-free">🚌 Starline Hop-On Hop-Off tour × 2</span>
+        <span class="badge badge-free">🎭 Madame Tussauds 2-for-1 × 2</span>
+        <span class="badge badge-free">🎳 Lucky Strike bowling 1hr × 2</span>
+        <span class="badge badge-free">🧘 Daily poolside yoga</span>
+        <span class="badge badge-free">📶 Premium WiFi daily</span>
+      </div>
+    </div>
+
+    <div class="content-grid stagger">
+      <div>
+        <div class="day-timeline">
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Fri</div><div class="day-dom">3</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🚗 Drive from Monterey · Check in</div>
+              <div class="day-desc">~4.5hr drive via Hwy 1 → US-101. Leave by 10AM to avoid afternoon LA traffic. Check in from 4PM.</div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Sat</div><div class="day-dom">4</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🚌 Hollywood Day — Hop-On Hop-Off + Griffith</div>
+              <div class="day-desc">10AM Starline tour from Dolby Theatre kiosk · Beverly Hills · Rodeo Drive · 2:30PM Uber to Griffith Observatory · 4:30PM Madame Tussauds (2-for-1) · Evening Walk of Fame</div>
+              <div class="day-badges">
+                <span class="badge badge-free">✓ Tour included</span>
+                <span class="badge badge-free">✓ Tussauds 2-for-1</span>
+                <span class="badge badge-booked">FREE Griffith</span>
+              </div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Sun</div><div class="day-dom">5</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🎢 Universal Studios Hollywood — Full Day</div>
+              <div class="day-desc">Uber 15min · Arrive 9AM for Nintendo World Early Access · Express pass all day · Wizarding World · Studio Tour</div>
+              <div class="day-badges">
+                <span class="badge badge-booked">✓ Booked · $1,695 · Order UH00003U6BN</span>
+              </div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Mon</div><div class="day-dom">6</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🎰 Drive to Las Vegas</div>
+              <div class="day-desc">Check out noon · I-15 N · ~4hrs · Fill up before desert stretch · Bellagio check-in from 3PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attraction-list">
+        <a class="attraction-item" href="https://www.universalstudioshollywood.com" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🎢</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Universal Studios Hollywood</div>
+              <div class="attraction-detail">4.6★ · Express pass ✅ · Nintendo World early access ✅ · Apr 5 ONLY</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://griffithobservatory.org" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🔭</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Griffith Observatory</div>
+              <div class="attraction-detail">4.7★ · Free entry · Hollywood Sign views · Opens 12PM Sat</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://www.starlinetours.com" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🚌</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Starline Hop-On Hop-Off Tour</div>
+              <div class="attraction-detail">Included in resort fee ✅ · Dolby Theatre kiosk · Beverly Hills · Sunset Strip</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://www.madametussauds.com/hollywood/" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🎭</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Madame Tussauds Hollywood</div>
+              <div class="attraction-detail">2-for-1 included ✅ · 5-min walk from hotel · No reservation needed</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://walkoffame.com" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">⭐</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Hollywood Walk of Fame</div>
+              <div class="attraction-detail">Free · Steps from hotel door · Best at night when stars are lit</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LAS VEGAS ── -->
+<section id="las-vegas" class="dest-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">04 · Las Vegas</div>
+      <h2 class="section-title">The Desert City</h2>
+      <p class="section-dates">April 6 – 9 · 3 Nights · Neon, Shows & Adventure</p>
+      <div class="divider" style="background:linear-gradient(to right,var(--amber),transparent);"></div>
+    </div>
+
+    <div class="hotel-card reveal">
+      <div class="hotel-icon">🎰</div>
+      <div class="hotel-info">
+        <div class="hotel-name">Bellagio · A Luxury Collection Resort</div>
+        <div class="hotel-address">3600 Las Vegas Blvd South, Las Vegas, NV 89109 · Tel: +1 888-987-6667</div>
+        <div class="detail-row"><span class="detail-label">Confirmation</span><span class="detail-value mono gold">87665670</span></div>
+        <div class="detail-row"><span class="detail-label">Dates</span><span class="detail-value">Mon Apr 6 (3PM) → Thu Apr 9 (11AM)</span></div>
+        <div class="detail-row"><span class="detail-label">Room</span><span class="detail-value">Bellagio Suite · 2 Queen</span></div>
+        <div class="detail-row"><span class="detail-label">Total</span><span class="detail-value gold">$2,675.94</span></div>
+        <div class="detail-row"><span class="detail-label">Tip</span><span class="detail-value">Park car here · Uber everything on the Strip</span></div>
+      </div>
+    </div>
+
+    <div class="content-grid stagger">
+      <div>
+        <div class="day-timeline">
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Mon</div><div class="day-dom">6</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🚗 Arrive from LA · Check in Bellagio</div>
+              <div class="day-desc">~4hr drive via I-15 · Check in 3PM · Bellagio Fountains show at dusk · Strip walk</div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Tue</div><div class="day-dom">7</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🎡 Adventuredome + High Roller</div>
+              <div class="day-desc">Uber to Circus Circus · Adventuredome all day · High Roller observation wheel at dusk for incredible city views</div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Wed</div><div class="day-dom">8</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🏰 Tournament of Kings · 6:00 PM</div>
+              <div class="day-desc">Pool morning at Bellagio · Bellagio Fountains walk · Uber to Excalibur · Tournament of Kings 6PM sharp · Dinner included in show</div>
+              <div class="day-badges"><span class="badge badge-booked">✓ Booked · 5 tickets · $493.55 · Conf: 124148782</span></div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Thu</div><div class="day-dom">9</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">✈️ Fly to San Jose</div>
+              <div class="day-desc">Check out 11AM · Drop Avis at Harry Reid Airport by 6PM · Southwest #1400 departs 6:25PM → SJC 8PM · Family in San Jose</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attraction-list">
+        <a class="attraction-item" href="https://bellagio.mgmresorts.com" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">⛲</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Bellagio Fountains</div>
+              <div class="attraction-detail">Free · Every 30 min from 3PM · Best seats from your hotel room!</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://www.circuscircus.com/the-adventuredome" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🎡</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Adventuredome · Circus Circus</div>
+              <div class="attraction-detail">4.4★ · Indoor theme park · Unlimited rides ~$60pp · Kids paradise</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://www.caesars.com/linq/things-to-do/attractions/high-roller" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🎡</div>
+            <div class="attraction-info">
+              <div class="attraction-name">High Roller Observation Wheel</div>
+              <div class="attraction-detail">4.6★ · World's tallest · 30-min ride · Stunning city views</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://excalibur.mgmresorts.com" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🏰</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Tournament of Kings · Excalibur</div>
+              <div class="attraction-detail">Booked ✅ · Apr 8 · 6:00 PM · Box office: 702.597.7600</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SAN FRANCISCO ── -->
+<section id="san-francisco" class="dest-section">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">05 · San Francisco</div>
+      <h2 class="section-title">The Final Day</h2>
+      <p class="section-dates">April 10 · One Last Adventure Before Home</p>
+      <div class="divider" style="background:linear-gradient(to right,var(--purple),transparent);"></div>
+    </div>
+
+    <div class="info-card reveal" style="margin-bottom:24px;">
+      <div class="card-icon">⚠️</div>
+      <div class="card-title">Action Required</div>
+      <div class="card-sub">Muir Woods requires a pre-booked shuttle or parking reservation — it fills up weeks in advance!</div>
+      <a href="https://gomuirwoods.com" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 16px;background:var(--purple2);color:#fff;border-radius:8px;text-decoration:none;font-size:12px;font-weight:500;">
+        Book Muir Woods Shuttle Now ↗
+      </a>
+    </div>
+
+    <div class="content-grid stagger">
+      <div>
+        <div class="day-timeline">
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow">Fri</div><div class="day-dom">10</div><div class="day-month">Apr</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🌁 Drive SJC → San Francisco</div>
+              <div class="day-desc">Morning drive ~1hr · Arrive Pier 39 area · Sea lions, Fisherman's Wharf, clam chowder in sourdough</div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow"></div><div class="day-dom" style="font-size:16px;">AM</div><div class="day-month">Pier 39</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🦭 Pier 39 · Fisherman's Wharf</div>
+              <div class="day-desc">Sea lions · Embarcadero waterfront · Alcatraz views · Souvenir shops · Clam chowder bread bowl</div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow"></div><div class="day-dom" style="font-size:16px;">AM</div><div class="day-month">Muir</div></div>
+            <div class="day-content">
+              <div class="day-title-row">🌲 Muir Woods · Ancient Redwoods</div>
+              <div class="day-desc">Shuttle from Sausalito (~$5pp) · 900-year-old trees · 1.8 mile boardwalk trail · Open 8AM</div>
+              <div class="day-badges"><span class="badge badge-warn">⚠️ Pre-book shuttle required</span></div>
+            </div>
+          </div>
+          <div class="day-item">
+            <div class="day-date-col"><div class="day-dow"></div><div class="day-dom" style="font-size:16px;">PM</div><div class="day-month">Home</div></div>
+            <div class="day-content">
+              <div class="day-title-row">✈️ SFO → London</div>
+              <div class="day-desc">Uber to SFO · Depart 7:30PM · UA930 · Arrive LHR Apr 11 at 2:10PM · Memories made forever</div>
+              <div class="day-badges"><span class="badge badge-booked">✓ UA930 · Conf: DPVRRQ</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="attraction-list">
+        <a class="attraction-item" href="https://www.pier39.com" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🦭</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Pier 39</div>
+              <div class="attraction-detail">4.6★ · Sea lions · Embarcadero · Best views of the Bay</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://www.nps.gov/muwo/index.htm" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🌲</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Muir Woods National Monument</div>
+              <div class="attraction-detail">4.8★ · Ancient redwoods · Shuttle from Sausalito · Must pre-book!</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+        <a class="attraction-item" href="https://gomuirwoods.com" target="_blank">
+          <div class="attraction-left">
+            <div class="attraction-emoji">🎫</div>
+            <div class="attraction-info">
+              <div class="attraction-name">Book Muir Woods Shuttle</div>
+              <div class="attraction-detail">gomuirwoods.com · ~$5pp · Required · Book NOW</div>
+            </div>
+          </div>
+          <div class="attraction-arrow">↗</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-title">See You Out There! 🌅</div>
+  <p class="footer-sub">March 30 – April 10, 2026 · London → West Coast → Home</p>
+  <div class="footer-names">
+    <span>Oren</span> <span style="color:var(--text3)">·</span>
+    <span>Milena</span> <span style="color:var(--text3)">·</span>
+    <span>Dean</span> <span style="color:var(--text3)">·</span>
+    <span>Mia</span> <span style="color:var(--text3)">·</span>
+    <span>Ben</span>
+  </div>
+  <p class="footer-copy">Penso Family West Coast 2026 · Private trip page</p>
+</footer>
+
+<script>
+  // Countdown to Mar 30, 2026 16:15 UTC
+  function updateCountdown() {
+    const target = new Date('2026-03-30T16:15:00Z');
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-hours').textContent = '0';
+      document.getElementById('cd-mins').textContent = '0';
+      document.getElementById('cd-secs').textContent = '0';
+      return;
+    }
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    const secs  = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent  = days;
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ── AUTH ──
+  const PASS = 'Penso2026'; // change this before deploying
+  const SESSION_KEY = 'wc26_auth';
+
+  function checkAuth() {
+    const val = document.getElementById('auth-input').value;
+    if (val === PASS) {
+      sessionStorage.setItem(SESSION_KEY, '1');
+      const gate = document.getElementById('auth-gate');
+      gate.style.opacity = '0';
+      gate.style.transition = 'opacity 0.4s';
+      setTimeout(() => gate.classList.add('hidden'), 400);
+    } else {
+      const inp = document.getElementById('auth-input');
+      const err = document.getElementById('auth-error');
+      inp.classList.add('error');
+      err.textContent = 'Incorrect password. Try again.';
+      setTimeout(() => { inp.classList.remove('error'); inp.value = ''; }, 1200);
+    }
+  }
+
+  function toggleVis() {
+    const inp = document.getElementById('auth-input');
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  }
+
+  // Check session on load
+  if (sessionStorage.getItem(SESSION_KEY) === '1') {
+    document.getElementById('auth-gate').classList.add('hidden');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .stagger').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
